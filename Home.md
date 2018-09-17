@@ -1,3 +1,23 @@
+# Instalacja
+
+Jeśli odpowiadają Ci domyślnie ustawione wartości katalogów i nazwy plików konfiguracyjnych:
+
+#curl -sS https://raw.githubusercontent.com/darton/fw/master/install.sh |bash
+
+
+Jeśli przed instalacją chcesz wcześniej zmienić konfigurację:
+
+#wget https://raw.githubusercontent.com/darton/fw/master/install.sh
+
+po wykonaniu zmian:
+
+bash ./install.sh
+
+
+# Sposób użycia
+
+ /opt/gateway/scripts/fw.sh </br>
+Usage: fw.sh start|stop|restart|reload|stats|lmsd|qos|status|maintenance-on|maintenance-off
 # Sposób użycia
 
  /opt/gateway/scripts/fw.sh </br>
