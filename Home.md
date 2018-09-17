@@ -115,6 +115,8 @@ Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem ins
 
 ![dhcp](https://user-images.githubusercontent.com/1482900/45298911-377c6600-b50a-11e8-86c9-f626b69772cf.png)
 
+
+
 Gdy już mamy gotowe pliki konfiguracyjne uruchamiamy zaporę poleceniem:</br>
 
 ## fw.sh start </br>
