@@ -166,8 +166,10 @@ Format pliku konfiguracyjnego dla modułu Shapera, którego nazwę określa się
 Plik musi zaczynać się od deklaracji poniższych parametrów. Jeśli te parametry nie zostaną podane, zostaną użyte domyślne parametry określone w pliku fw.conf.
 
 
-ISP_RX_LIMIT=470000kbit</br>
-ISP_TX_LIMIT=470000kbit</br>
+ISP_RX_LIMIT=470000kbit
+
+ISP_TX_LIMIT=470000kbit
+
 GW_TO_LAN_RATE_LIMIT=100kbit</br>
 GW_TO_LAN_CEIL_LIMIT=200000kbit</br>
 GW_TO_WAN_RATE_LIMIT=100kbit</br>
