@@ -27,20 +27,35 @@ Plik musi zaczynać się od deklaracji poniższych parametrów. Jeśli te parame
 
 
 ISP_RX_LIMIT=470000kbit</br>
+
 ISP_TX_LIMIT=470000kbit</br>
+
 GW_TO_LAN_RATE_LIMIT=100kbit</br>
+
 GW_TO_LAN_CEIL_LIMIT=200000kbit</br>
+
 GW_TO_WAN_RATE_LIMIT=100kbit</br>
+
 GW_TO_WAN_CEIL_LIMIT=50000kbit</br>
+
 LAN_UNCLASSIFIED_RATE_LIMIT=16kbit</br>
+
 LAN_UNCLASSIFIED_CEIL_LIMIT=128kbit</br>
+
 WAN_UNCLASSIFIED_RATE_LIMIT=16kbit</br>
+
 WAN_UNCLASSIFIED_CEIL_LIMIT=128kbit</br>
+
 GW_TO_LAN_PRIORITY=2</br>
+
 GW_TO_WAN_PRIORITY=2</br>
+
 LAN_UNCLASSIFIED_PRIORITY=7</br>
+
 WAN_UNCLASSIFIED_PRIORITY=7</br>
+
 LAN_HOSTS_PRIORITY=2</br>
+
 WAN_HOSTS_PRIORITY=2</br>
 
 ISP_RX_LIMIT oraz ISP_TX_LIMIT to wynikające z kontraktu z operatorem nadrzędnym parametry łącza dostępowego do sieci Internet pomniejszone o ok 5-10% aby uniknąc zapełniania kolejki modemu operatora.</br>
