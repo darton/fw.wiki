@@ -109,9 +109,10 @@ Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem ins
 ![fw_blacklist](https://user-images.githubusercontent.com/1482900/45298758-cccb2a80-b509-11e8-8a0d-0dac9852fc53.png)
 
 ### dhcpd.conf </br>
-Zawiera gotowy plik konfiguracyjny dla serwera dhcp
+Zawiera gotowy plik konfiguracyjny dla serwera dhcp.
 
 Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem instancji LMSD o nazwie dhcp.
+
 ![dhcp](https://user-images.githubusercontent.com/1482900/45298911-377c6600-b50a-11e8-86c9-f626b69772cf.png)
 
 Gdy już mamy gotowe pliki konfiguracyjne uruchamiamy zaporę poleceniem:</br>
