@@ -2,12 +2,12 @@
 
 Jeśli odpowiadają Ci domyślnie ustawione wartości katalogów i nazwy plików konfiguracyjnych:
 
-# curl -sS https://raw.githubusercontent.com/darton/fw/master/install.sh |bash
+!#curl -sS https://raw.githubusercontent.com/darton/fw/master/install.sh |bash
 
 
 Jeśli przed instalacją chcesz wcześniej zmienić konfigurację:
 
-# wget https://raw.githubusercontent.com/darton/fw/master/install.sh
+!#wget https://raw.githubusercontent.com/darton/fw/master/install.sh
 
 po wykonaniu zmian:
 
