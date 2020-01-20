@@ -138,7 +138,7 @@ uruchamianie fw.sh z modułem lmsd wymaga odpowiedniej konfiguracji LMS, tak by 
 ## fw.sh shaper_stop|shaper_start|shaper_restart|shaper_stats
 
 ta opcja przydaje się jeśli mamy skonfigurowany LMS w ten sposób, że komputerom przypisane zostały taryfy. 
-Skrypt obsługuje także taryfe nocną (opcja shaper_restart). Dzialanie Shapera jest zoptymalizowane dla duzych ilości komputerów i taryf.
+Skrypt obsługuje także taryfe nocną (opcja shaper_restart). Dzialanie Shapera jest zoptymalizowane dla dużych ilości komputerów i taryf.
 
 ## fw.sh shaper_stop
 Zatrzymuje Shaper
