@@ -45,9 +45,9 @@ Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem ins
 ![fw_nat_11](https://user-images.githubusercontent.com/1482900/45298525-0fd8ce00-b509-11e8-9cd4-772522a12cc6.png)
 
 ### fw_nat_1-n	</br>
-Zawiera listę w formacie: "nazwa_pliku_z_lista_adresów_IP publiczny_adres_ip", opisującego powiązania plików z prywatnymi adresami IP i odpowiadającymi im publicznymi adresami IP na które będą NAT-owane. Nazwa n"azwa_pliku_z_lista_adresów_IP" jest także nazwą listy ipset swtorzonej na podstawie adresów ip zamieszczonych w tym pliku.
+Zawiera listę w formacie: "nazwa_pliku_z_lista_adresów_IP publiczny_adres_ip", opisującego powiązania plików z prywatnymi adresami IP i odpowiadającymi im publicznymi adresami IP na które będą NAT-owane. Nazwa "nazwa_pliku_z_lista_adresów_IP" jest także nazwą listy ipset stworzonej na podstawie adresów ip zamieszczonych w tym pliku.
 
-Jeśli mamy wiele adresów ip na, które chemy natować w systemie jeden do wielu, tworzymy osobne pliki dla nich np.: 
+Jeśli mamy wiele adresów ip na, które chcemy natować w systemie jeden do wielu, tworzymy osobne pliki dla nich np.: 
 fw_nat_ip1, fw_nat_ip2, fw_nat_ip3, fw_nat_ip4, itd. Do każdego pliku wrzucamy listę adresów IP hostów wraz z ich statusami (denied| granted) Zaś w pliku fw_nat_1-n zapisujemy powiązania pomiędzy tymi plikami a adresami IP, na które ma odbywać się natowanie.
  
 Przykładowa  zawrtość pliku fw_nat_1-n:
@@ -57,7 +57,7 @@ fw_nat_ip2 172.16.0.111 </br>
 fw_nat_ip3 172.16.0.222 </br>
 fw_nat_ip4 172.16.0.253 </br>
 
-Wtedy wszystkie adresy IP jakie zawiera plik fw_nat_ip1 bedą natowane na adres 172.16.0.1, zaś wszystkie adresy IP zawarte w pliku fw_nat_ip2 będą natowane na adres IP 172.16.0.111 ... itd.
+Wtedy wszystkie adresy IP jakie zawiera plik fw_nat_ip1 będą natowane na adres 172.16.0.1, zaś wszystkie adresy IP zawarte w pliku fw_nat_ip2 będą natowane na adres IP 172.16.0.111 ... itd.
 
 Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem instancji LMSD o nazwie hostfile.
 
@@ -71,10 +71,10 @@ grantedhost 192.168.102.96 </br>
 deniedhost 192.168.102.99 </br>
 
 Nazwy plików mogą być dowolne, muszą być tylko spójne z tym co zawiera plik fw_nat_1-n.
-W przykładzie opisane są nazwy jakie są skonfigurowane na zrzutrach ekranu
+W przykładzie opisane są nazwy jakie są skonfigurowane na zrzutach ekranu
 
 Takie plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem instancji LMSD o nazwie hostfile.
-Ponizej przykład dla pliku o nazwie fw_nat_ip1
+Poniżej przykład dla pliku o nazwie fw_nat_ip1
 
 ![fw_nat_1n_ip1](https://user-images.githubusercontent.com/1482900/45301748-d9ec1780-b511-11e8-9979-d3822a2dd3d7.png)
 
@@ -117,19 +117,19 @@ Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem ins
 Gdy już mamy gotowe pliki konfiguracyjne uruchamiamy zaporę poleceniem:</br>
 
 ## fw.sh start </br>
-Polecenie fw.sh start uruchomi zaporę odczytując parametry konfiguracyjne zawarte w plikach konfiguracyjncyh, dokana restartu serwera DHCP oraz reguł shapera.
+Polecenie fw.sh start uruchomi zaporę odczytując parametry konfiguracyjne zawarte w plikach konfiguracyjnych, dokona restartu serwera DHCP oraz reguł shapera.
 
 ## fw.sh stop </br>
-Wykonanie fw.sh stop zatrzyma zaporę, wyłączy forwardowanie pakietów, włączy domyśłne polityki dla iptables (np FORWARD DENY).
+Wykonanie fw.sh stop zatrzyma zaporę, wyłączy forwardowanie pakietów, włączy domyślne polityki dla iptables (np FORWARD DENY).
 
 ## fw.sh restart </br>
-wykona fw.sh start a potem ./fw stop czyli usunie wszystkie reguły iptables oraz ipset i utworzy je na nowo, powoduje to zerwanie wszystkich połączeń i przerę w transmisji na kilka sekund.
+wykona fw.sh start a potem ./fw stop czyli usunie wszystkie reguły iptables oraz ipset i utworzy je na nowo, powoduje to zerwanie wszystkich połączeń i przerwę w transmisji na kilka sekund.
 
 ## fw.sh reload </br> 
 wykona zmiany tylko tych reguł iptables, które się zmieniły: czyli np. usunie lub doda konkretną regułę iptables, lub podmieni tablice ipset. Aby uniknąć przerw w transmisji pakietów odczuwalnych dla wszystkich użytkowników należy korzystać właśnie z opcji reload przy wprowadzaniu zmian.
 
 ## fw.sh lmsd
-Ten moduł służy do wspólpracy z LMS (http://lms.org.pl). Nasz router/firewall może wtedy pracować w sposób automatyczny.
+Ten moduł służy do współpracy z LMS (http://lms.org.pl). Nasz router/firewall może wtedy pracować w sposób automatyczny.
 Sterowanie fw.sh odbywa się wtedy z poziomu LMS. fw.sh  sprawdzi czy w LMS został ustawiony przez operatora status przeładowania danego hosta i wykona przeładowanie lub restart w zależności, które pliki konfiguracyjne i co w nich zostało zmienione. Jeśli pliki nie zostały zmienione, a w LMS został ustawiony status przeładowania, skrypt to wykryje, zmieni status przeładowania w LMS na wykonane,  ale nie wykona restartu/przeładowania, zapisze tylko informacje w logach.
 
 Po instalacji ./fw.sh lmsd jest uruchamiany co minutę przez cron.
@@ -138,7 +138,7 @@ uruchamianie fw.sh z modułem lmsd wymaga odpowiedniej konfiguracji LMS, tak by 
 ## fw.sh shaper_stop|shaper_start|shaper_restart|shaper_stats
 
 ta opcja przydaje się jeśli mamy skonfigurowany LMS w ten sposób, że komputerom przypisane zostały taryfy. 
-Skrypt obsługuje także taryfe nocną (opcja shaper_restart). Dzialanie Shapera jest zoptymalizowane dla dużych ilości komputerów i taryf.
+Skrypt obsługuje także taryfe nocną (opcja shaper_restart). Działanie Shapera jest zoptymalizowane dla dużych ilości komputerów i taryf.
 
 ## fw.sh shaper_stop
 Zatrzymuje Shaper
@@ -147,9 +147,9 @@ Zatrzymuje Shaper
 Uruchamia Shaper
 
 ## fw.sh shaper_restart
-Pobiera plik konfiguracyjny Shapera ze zdalnego serwera (LMS) a nastepnie zatrzymuje i ponownie uruchamia Shaper z nową konfiguracją.
+Pobiera plik konfiguracyjny Shapera ze zdalnego serwera (LMS) a następnie zatrzymuje i ponownie uruchamia Shaper z nową konfiguracją.
 
-Aby dostosować ustawienia zadań wykonywanych przez moduł shaper w cron do własnych potrzeb, należy wyedytowac funcję fw_cron w pliku fwfunction, a jeśli już skrypt pracuje (został uruchomiony produkcyjnie) to także plik /etc/cron.d/fw_sh
+Aby dostosować ustawienia zadań wykonywanych przez moduł shaper w cron do własnych potrzeb, należy edytować funcję fw_cron w pliku fwfunction, a jeśli już skrypt pracuje (został uruchomiony produkcyjnie) to także plik /etc/cron.d/fw_sh
 
 Domyślne wartości ustawione dla funkcji fw_cron:
 
@@ -196,17 +196,17 @@ LAN_HOSTS_PRIORITY=2
 WAN_HOSTS_PRIORITY=2
 
 
-ISP_RX_LIMIT oraz ISP_TX_LIMIT to wynikające z kontraktu z operatorem nadrzędnym parametry łącza dostępowego do sieci Internet pomniejszone o ok 5-10% aby uniknąc zapełniania kolejki modemu operatora.</br>
+ISP_RX_LIMIT oraz ISP_TX_LIMIT to wynikające z kontraktu z operatorem nadrzędnym parametry łącza dostępowego do sieci Internet pomniejszone o ok 5-10% aby uniknąć zapełniania kolejki modemu operatora.</br>
 
 GW_TO_LAN_RATE_LIMIT to gwarantowana prędkość dla ruchu wychodzącego do sieci LAN, którego źródłem jest Gateway na którym pracuje skrypt fw.sh</br>
 
 GW_TO_LAN_CEIL_LIMIT to limit ruchu wychodzącego do sieci LAN, którego źródłem jest Gateway na którym pracuje skrypt fw.sh</br>
 
-GW_TO_WAN_RATE_LIMIT to gwarantowana prędkośc dla ruchu wychodzącego do sieci WAN, którego źródłem jest Gateway na którym pracuje skrypt fw.sh</br>
+GW_TO_WAN_RATE_LIMIT to gwarantowana prędkość dla ruchu wychodzącego do sieci WAN, którego źródłem jest Gateway na którym pracuje skrypt fw.sh</br>
 
 GW_TO_WAN_CEIL_LIMIT to limit ruchu wychodzącego do sieci WAN, którego źródłem jest Gateway na którym pracuje skrypt fw.sh</br>
 
-LAN_UNCLASSIFIED_RATE_LIMIT to gwarantowana prędjość dla ruchu wychodzącego do sieci LAN nie sklasyfikowanego, czyli komputerów urządzeń nie ujętych w pliku konfiguracyjnym dla modułu Shaper</br>
+LAN_UNCLASSIFIED_RATE_LIMIT to gwarantowana prędkość dla ruchu wychodzącego do sieci LAN nie sklasyfikowanego, czyli komputerów urządzeń nie ujętych w pliku konfiguracyjnym dla modułu Shaper</br>
 
 LAN_UNCLASSIFIED_CEIL_LIMIT to limit dla ruchu wychodzącego do sieci LAN nie sklasyfikowanego, czyli komputerów urządzeń nie ujętych w pliku konfiguracyjnym dla modułu Shaper</br>
 
@@ -214,19 +214,19 @@ WAN_UNCLASSIFIED_RATE_LIMIT to gwarantowana prędkość dla ruchu wychodzącego 
 
 WAN_UNCLASSIFIED_CEIL_LIMIT to limit dla ruchu wychodzącego do sieci WAN nie sklasyfikowanego, czyli komputerów urządzeń nie ujętych w pliku konfiguracyjnym dla modułu Shaper</br>
 
-W siedmiostopniowej skali od 1 do 7 gdzie 1 oznacza najwyższy prioryter a 7 najniższy okraślane sa także prirytety dla nastepującyh grup.
+W siedmiostopniowej skali od 1 do 7 gdzie 1 oznacza najwyższy priorytet a 7 najniższy określane są także priorytety dla następujących grup.
 
-GW_TO_LAN_PRIORITY - proprytet dla pakietów wysyłanych z GW do sieci LAN.</br>
+GW_TO_LAN_PRIORITY - priorytet dla pakietów wysyłanych z GW do sieci LAN.</br>
 
-GW_TO_WAN_PRIORITY - proprytet dla pakietów wysyłanych z GW do sieci WAN.</br>
+GW_TO_WAN_PRIORITY - priorytet dla pakietów wysyłanych z GW do sieci WAN.</br>
 
-LAN_UNCLASSIFIED_PRIORITY - proprytet dla pakietów nie sklasyfikowanych wysyłanych do sieci LAN.</br>
+LAN_UNCLASSIFIED_PRIORITY - priorytet dla pakietów nie sklasyfikowanych wysyłanych do sieci LAN.</br>
 
-WAN_UNCLASSIFIED_PRIORITY - proprytet dla pakietów nie sklasyfikowanych wysyłanych do sieci WAN.</br>
+WAN_UNCLASSIFIED_PRIORITY - priorytet dla pakietów nie sklasyfikowanych wysyłanych do sieci WAN.</br>
 
-LAN_HOSTS_PRIORITY - proprytet dla pakietów wysyłanych do sieci LAN, kierowanych do hostów dla, których ruchem zarządza moduł shaper.</br>
+LAN_HOSTS_PRIORITY - priorytet dla pakietów wysyłanych do sieci LAN, kierowanych do hostów dla, których ruchem zarządza moduł shaper.</br>
 
-WAN_HOSTS_PRIORITY - proprytet dla pakietów wysyłanych do sieci WAN, kierowanych z hostów dla, których ruchem zarządza moduł shaper.</br>
+WAN_HOSTS_PRIORITY - priorytet dla pakietów wysyłanych do sieci WAN, kierowanych z hostów dla, których ruchem zarządza moduł shaper.</br>
 
 Następnie dla każdego hosta powinny być określone parametry klas UP/DOWN HTB, przy czym kilka hostów może być przypisanych do jednej pary klasy HTB.</br>
 
@@ -257,7 +257,7 @@ filter 192.168.10.25
 filter 192.168.10.26
 
 
-Klient może mieć kilka taryf (kilka umów na usługi) i przypisane do nich różne komputery. Wtedy dla każdej taryfy trzeba wygenerować odpowiedni zestaw rekordów. Np jeśli klient o id 1 miałby jeszcze dwie dodatkowe umowy/taryfy z przypisanymi do nich po po jednym modemie/komputerze, należy dodać następujące rekordy
+Klient może mieć kilka taryf (kilka umów na usługi) i przypisane do nich różne komputery. Wtedy dla każdej taryfy trzeba wygenerować odpowiedni zestaw rekordów. Np. jeśli klient o id 1 miałby jeszcze dwie dodatkowe umowy/taryfy z przypisanymi do nich po po jednym modemie/komputerze, należy dodać następujące rekordy
 
 customer 1
 
@@ -289,9 +289,9 @@ Taki plik może wygenerować odpowiednio skonfigurowany LMS z wykorzystaniem ins
 Ta opcja modułu shaper dostarcza szczegółowe statystyki dla każdego hosta, poprzez odczyt z liczników iptables.
 
 Jeśli chcemy zaimportować statystki ruchu naszych klientów do LMS, należy na maszynie z LMS uruchamiać cyklicznie np. co 5 minut  skrypt zapisujący statystyki do bazy danych LMS. Mmusi to być taki sam czas jaki jest ustawiony w phpui LMS w parametrze stat_freq
-Czyli jeśli wybierzemy  uruchaminie co 5 minut to stat_freq=300 (sekund)
+Czyli jeśli wybierzemy  uruchamianie co 5 minut to stat_freq=300 (sekund)
 
-Skrypt powinien zawierac dwa polecenia:
+Skrypt powinien zawierać dwa polecenia:
 
 ssh -p 222 root@192.168.100.1 '/opt/gateway/scripts/fw.sh stats' > /var/log/traffic.log</br>
 bash /var/www/html/lms/bin/lms-traffic</br>
@@ -306,6 +306,6 @@ Polecenie pierwsze uruchomi zdalnie skrypt fw.sh z modułem stats, który odczyt
 ## fw.sh maintenance-off
 Wykonanie tej komendy powoduje przejście do normalnego trybu pracy.
 
-## Kompletna lista instancji lmsd użysta w programie LMS do współpracy z fw.sh
+## Kompletna lista instancji lmsd użyta w programie LMS do współpracy z fw.sh
 
 ![lmsd_lista_instancji](https://user-images.githubusercontent.com/1482900/45300890-d5befa80-b50f-11e8-966c-79eda656aafa.png)
