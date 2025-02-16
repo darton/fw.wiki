@@ -30,7 +30,7 @@ Usage: `fw.sh start|stop|restart|reload|stats|lmsd|qos|status|maintenance-on|mai
 
 Necessary configuration files for the script (default is empty):
 
-### fw_ip
+### fw_public_ip
 
 Contains a list of hosts IPs in the format: "grantedhost|deniedhost|warnedhost ip_address". 
 
